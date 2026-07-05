@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* FrozenMart Brand Colors */
+  --color-primary: #2563eb;
+  --color-primary-foreground: #ffffff;
+  --color-background: #ffffff;
+  --color-muted: #f3f4f6;
+  --color-foreground: #111827;
+  --color-secondary-foreground: #6b7280;
+  --color-success: #22c55e;
+  --color-error: #ef4444;
+  --color-warning: #f59e0b;
+  --color-disabled: #9ca3af;
+}

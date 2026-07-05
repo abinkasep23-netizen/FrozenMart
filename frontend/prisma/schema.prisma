@@ -1,0 +1,227 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  customer
+  seller
+  admin
+}
+
+enum SellerStatus {
+  active
+  pending
+  suspended
+}
+
+enum ProductStatus {
+  active
+  inactive
+  out_of_stock
+}
+
+enum OrderStatus {
+  pending
+  paid
+  processing
+  shipped
+  completed
+  cancelled
+}
+
+model User {
+  id            String     @id @db.Uuid
+  name          String
+  email         String     @unique
+  password_hash String?
+  role          UserRole   @default(customer)
+  phone         String?
+  created_at    DateTime   @default(now())
+  updated_at    DateTime   @updatedAt
+
+  seller    Seller?
+  carts     Cart[]
+  addresses Address[]
+  orders    Order[]
+  reviews   Review[]
+  wishlists Wishlist[]
+
+  @@index([email])
+  @@map("users")
+}
+
+model Seller {
+  id                String       @id @default(uuid()) @db.Uuid
+  user_id           String       @unique @db.Uuid
+  store_name        String
+  store_description String?
+  rating            Float        @default(0)
+  status            SellerStatus @default(pending)
+  created_at        DateTime     @default(now())
+  updated_at        DateTime     @updatedAt
+
+  user        User         @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  products    Product[]
+  order_items OrderItem[]
+
+  @@index([user_id])
+  @@map("sellers")
+}
+
+model Category {
+  id         String   @id @default(uuid()) @db.Uuid
+  name       String
+  slug       String   @unique
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  products Product[]
+
+  @@index([slug])
+  @@map("categories")
+}
+
+model Product {
+  id          String        @id @default(uuid()) @db.Uuid
+  seller_id   String        @db.Uuid
+  category_id String        @db.Uuid
+  name        String
+  description String?
+  price       Int
+  stock       Int           @default(0)
+  weight_gram Int           @default(0)
+  image_url   String?
+  status      ProductStatus @default(active)
+  created_at  DateTime      @default(now())
+  updated_at  DateTime      @updatedAt
+
+  seller    Seller      @relation(fields: [seller_id], references: [id], onDelete: Cascade)
+  category  Category    @relation(fields: [category_id], references: [id], onDelete: Restrict)
+  carts     Cart[]
+  order_items OrderItem[]
+  reviews   Review[]
+  wishlists Wishlist[]
+
+  @@index([seller_id])
+  @@index([category_id])
+  @@map("products")
+}
+
+model Cart {
+  id         String   @id @default(uuid()) @db.Uuid
+  user_id    String   @db.Uuid
+  product_id String   @db.Uuid
+  quantity   Int      @default(1)
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  user    User    @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  product Product @relation(fields: [product_id], references: [id], onDelete: Cascade)
+
+  @@unique([user_id, product_id])
+  @@index([user_id])
+  @@index([product_id])
+  @@map("carts")
+}
+
+model Address {
+  id             String   @id @default(uuid()) @db.Uuid
+  user_id        String   @db.Uuid
+  label          String
+  recipient_name String
+  phone          String
+  address_line   String
+  city           String
+  postal_code    String
+  is_default     Boolean  @default(false)
+  created_at     DateTime @default(now())
+  updated_at     DateTime @updatedAt
+
+  user   User    @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  orders Order[]
+
+  @@index([user_id])
+  @@map("addresses")
+}
+
+model Order {
+  id            String      @id @default(uuid()) @db.Uuid
+  user_id       String      @db.Uuid
+  address_id    String      @db.Uuid
+  total_price   Int
+  shipping_cost Int         @default(0)
+  status        OrderStatus @default(pending)
+  created_at    DateTime    @default(now())
+  updated_at    DateTime    @updatedAt
+
+  user        User        @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  address     Address     @relation(fields: [address_id], references: [id], onDelete: Restrict)
+  order_items OrderItem[]
+  reviews     Review[]
+
+  @@index([user_id])
+  @@index([address_id])
+  @@map("orders")
+}
+
+model OrderItem {
+  id             String   @id @default(uuid()) @db.Uuid
+  order_id       String   @db.Uuid
+  product_id     String   @db.Uuid
+  seller_id      String   @db.Uuid
+  quantity       Int
+  price_snapshot Int
+  created_at     DateTime @default(now())
+  updated_at     DateTime @updatedAt
+
+  order   Order   @relation(fields: [order_id], references: [id], onDelete: Cascade)
+  product Product @relation(fields: [product_id], references: [id], onDelete: Restrict)
+  seller  Seller  @relation(fields: [seller_id], references: [id], onDelete: Restrict)
+
+  @@index([order_id])
+  @@index([product_id])
+  @@index([seller_id])
+  @@map("order_items")
+}
+
+model Review {
+  id         String   @id @default(uuid()) @db.Uuid
+  user_id    String   @db.Uuid
+  product_id String   @db.Uuid
+  order_id   String   @db.Uuid
+  rating     Int
+  comment    String?
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  user    User    @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  product Product @relation(fields: [product_id], references: [id], onDelete: Cascade)
+  order   Order   @relation(fields: [order_id], references: [id], onDelete: Cascade)
+
+  @@unique([user_id, product_id, order_id])
+  @@index([user_id])
+  @@index([product_id])
+  @@index([order_id])
+  @@map("reviews")
+}
+
+model Wishlist {
+  id         String   @id @default(uuid()) @db.Uuid
+  user_id    String   @db.Uuid
+  product_id String   @db.Uuid
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  user    User    @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  product Product @relation(fields: [product_id], references: [id], onDelete: Cascade)
+
+  @@unique([user_id, product_id])
+  @@index([user_id])
+  @@index([product_id])
+  @@map("wishlists")
+}

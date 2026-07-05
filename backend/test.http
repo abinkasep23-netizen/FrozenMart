@@ -1,0 +1,27 @@
+### REGISTER USER
+POST http://localhost:3000/auth/register
+Content-Type: application/json
+
+{
+  "name": "abin",
+  "email": "abin@test.com",
+  "password": "123456"
+}
+### LOGIN USER
+POST http://localhost:3000/auth/login
+Content-Type: application/json
+
+{
+  "email": "abin@test.com",
+  "password": "123456"
+}
+
+### PROFILE TEST
+GET http://localhost:3000/user/profile
+Content-Type: application/json
+Authorization: Bearer TOKEN_KAMU
+
+### PROFILE TEST
+GET http://localhost:3000/user/profile
+
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...

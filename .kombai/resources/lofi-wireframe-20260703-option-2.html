@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FrozenMart - Wireframe Option 2: Dense Marketplace</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Comic Sans MS', 'Chalkboard SE', sans-serif; background: #f3f4f6; color: #333; }
+    .container { max-width: 480px; margin: 0 auto; border: 2px solid #999; min-height: 100vh; }
+    .section { padding: 10px; border-bottom: 2px dashed #ccc; }
+    .row { display: flex; align-items: center; gap: 8px; }
+    .box { background: #fff; border: 2px solid #999; border-radius: 8px; }
+    .circle { width: 48px; height: 48px; border-radius: 50%; background: #eee; border: 2px solid #999; }
+    .pill { border-radius: 999px; }
+    .text { background: #ddd; height: 10px; border-radius: 4px; margin: 4px 0; }
+    .card { border: 2px solid #999; border-radius: 12px; padding: 8px; background: #fff; }
+    .img { background: #eee; border-radius: 8px; height: 120px; display: flex; align-items: center; justify-content: center; color: #666; font-size: 12px; }
+    .badge { position: absolute; top: -8px; right: -8px; background: #4CAF50; color: #fff; padding: 2px 6px; border-radius: 3px; font-size: 10px; font-family: Arial, sans-serif; font-weight: bold; z-index: 10; }
+    .nav { position: sticky; bottom: 0; display: flex; justify-content: space-around; padding: 8px; background: #fff; border-top: 2px solid #999; }
+    .nav-item { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 10px; }
+    .relative { position: relative; display: inline-block; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+    .scroll-x { display: flex; gap: 8px; overflow-x: auto; }
+    .chip { border: 2px solid #999; border-radius: 999px; padding: 4px 10px; font-size: 11px; background: #fff; white-space: nowrap; }
+    .header-blue { background: #2563eb; padding: 16px 12px; color: #fff; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header-blue">
+      <div class="row" style="justify-content: space-between; margin-bottom: 8px;">
+        <div class="text" style="width: 120px; background: rgba(255,255,255,0.5);"></div>
+        <div class="row">
+          <div class="circle" style="width: 28px; height: 28px; background: rgba(255,255,255,0.3); border-color: #fff;"></div>
+          <div class="relative"><span class="badge" title="components/layout/main-header.tsx">[REUSE] MainHeader</span><div class="circle" style="width: 28px; height: 28px; background: rgba(255,255,255,0.3); border-color: #fff;"></div></div>
+        </div>
+      </div>
+      <div class="relative" style="width: 100%;">
+        <span class="badge" title="components/ui/input.tsx">[REUSE] Input</span>
+        <div class="box pill" style="height: 38px; width: 100%;"></div>
+      </div>
+      <div class="text" style="width: 160px; background: rgba(255,255,255,0.4); margin-top: 6px;"></div>
+    </div>
+
+    <!-- Promo Dashboard -->
+    <div class="section" style="background: #fff; margin: -10px 10px 10px; border-radius: 12px; position: relative; top: -12px; border: 2px solid #999;">
+      <div class="relative"><span class="badge" title="components/shared/hero-banner.tsx">[NEW] HeroBanner</span>
+        <div class="row" style="justify-content: space-between; margin-bottom: 8px;">
+          <div><div class="text" style="width: 80px;"></div><div class="text" style="width: 100px;"></div></div>
+          <div class="circle" style="width: 36px; height: 36px;"></div>
+        </div>
+      </div>
+      <div class="grid-5">
+        <div style="text-align: center;"><div class="circle" style="margin: 0 auto; width: 40px; height: 40px;"></div><div class="text" style="width: 40px; margin: 4px auto;"></div></div>
+        <div style="text-align: center;"><div class="circle" style="margin: 0 auto; width: 40px; height: 40px;"></div><div class="text" style="width: 40px; margin: 4px auto;"></div></div>
+        <div style="text-align: center;"><div class="circle" style="margin: 0 auto; width: 40px; height: 40px;"></div><div class="text" style="width: 40px; margin: 4px auto;"></div></div>
+        <div style="text-align: center;"><div class="circle" style="margin: 0 auto; width: 40px; height: 40px;"></div><div class="text" style="width: 40px; margin: 4px auto;"></div></div>
+        <div style="text-align: center;"><div class="circle" style="margin: 0 auto; width: 40px; height: 40px;"></div><div class="text" style="width: 40px; margin: 4px auto;"></div></div>
+      </div>
+    </div>
+
+    <!-- Vouchers -->
+    <div class="section">
+      <div class="row" style="gap: 8px;">
+        <div class="box" style="flex: 1; height: 90px;"></div>
+        <div style="flex: 1; display: flex; flex-direction: column; gap: 8px;">
+          <div class="box" style="height: 40px;"></div>
+          <div class="box" style="height: 40px;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filter Pills -->
+    <div class="section">
+      <div class="scroll-x">
+        <div class="relative"><span class="badge" title="components/ui/badge.tsx">[REUSE] Badge</span><div class="chip">Terbaru</div></div>
+        <div class="chip">Terlaris</div>
+        <div class="chip">Harga</div>
+        <div class="chip">Lokasi</div>
+        <div class="chip">Filter</div>
+      </div>
+    </div>
+
+    <!-- Product Grid -->
+    <div class="section">
+      <div class="grid-2">
+        <div class="relative">
+          <span class="badge" title="components/product/product-card.tsx">[NEW] ProductCard</span>
+          <div class="card"><div class="img">[img]</div><div class="text" style="width: 95%;"></div><div class="text" style="width: 70%;"></div><div class="text" style="width: 50%;"></div><div class="text" style="width: 60%;"></div></div>
+        </div>
+        <div class="card"><div class="img">[img]</div><div class="text" style="width: 95%;"></div><div class="text" style="width: 70%;"></div><div class="text" style="width: 50%;"></div><div class="text" style="width: 60%;"></div></div>
+        <div class="card"><div class="img">[img]</div><div class="text" style="width: 95%;"></div><div class="text" style="width: 70%;"></div><div class="text" style="width: 50%;"></div><div class="text" style="width: 60%;"></div></div>
+        <div class="card"><div class="img">[img]</div><div class="text" style="width: 95%;"></div><div class="text" style="width: 70%;"></div><div class="text" style="width: 50%;"></div><div class="text" style="width: 60%;"></div></div>
+      </div>
+    </div>
+
+    <!-- Bottom Nav -->
+    <div class="nav">
+      <div class="relative"><span class="badge" title="components/layout/bottom-nav.tsx">[NEW] BottomNav</span><div class="nav-item"><div class="circle" style="width: 24px; height: 24px;"></div><span>Beranda</span></div></div>
+      <div class="nav-item"><div class="circle" style="width: 24px; height: 24px;"></div><span>Feed</span></div>
+      <div class="nav-item"><div class="circle" style="width: 28px; height: 28px;"></div><span>Keranjang</span></div>
+      <div class="nav-item"><div class="circle" style="width: 24px; height: 24px;"></div><span>Pesanan</span></div>
+      <div class="nav-item"><div class="circle" style="width: 24px; height: 24px;"></div><span>Akun</span></div>
+    </div>
+  </div>
+</body>
+</html>
